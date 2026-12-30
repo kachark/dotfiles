@@ -55,14 +55,14 @@ function M.setup()
     -- NVIM-LSP
     { "<leader>ld", "<cmd>lua vim.lsp.buf.definition()<cr>", desc = "Jump To Symbol Definition" },
     { "<leader>ln", "<cmd>lua vim.lsp.buf.rename()<cr>", desc = "Rename All References To Symbol" },
-    { "<leader>ls", "<cmd>lua vim.lsp.buf.hover()<cr>", desc = "Display Symbol Information. Use Twice To Jump Into Window" },
+    { "<leader>ls", "<cmd>lua vim.lsp.buf.hover({ border = 'single' })<cr>", desc = "Display Symbol Information. Use Twice To Jump Into Window" },
     { "<leader>li", "<cmd>lua vim.lsp.buf.implementation()<cr>", desc = "List All Symbol Implementations" },
     { "<leader>lh", "<cmd>lua vim.lsp.buf.signature_help()<cr>", desc = "Display Symbol Signature Information" },
     { "<leader>la", "<cmd>lua vim.lsp.buf.code_action()<cr>", desc = "Prompt For Code Actions" },
 
     { "<leader>q", group = "+Diagnostics" },
-    { "<leader>q[", "<cmd>lua vim.diagnostic.goto_prev()<cr>", desc = "Jump To Prev Diagnostic" },
-    { "<leader>q]", "<cmd>lua vim.diagnostic.goto_next()<cr>", desc = "Jump To Next Diagnostic" },
+    { "<leader>q[", function() vim.diagnostic.jump({ count = -1 * vim.v.count1, on_jump = function(_, bufnr) vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false }) end }) end, desc = "Jump To Prev Diagnostic" },
+    { "<leader>q]", function() vim.diagnostic.jump({ count = 1 * vim.v.count1, on_jump = function(_, bufnr) vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false }) end }) end, desc = "Jump To Next Diagnostic" },
     { "<leader>qq", "<cmd>lua vim.diagnostic.open_float(0, {scope='cursor'})<cr>", desc = "Show Diagnostics Under Cursor" },
     { "<leader>qQ", "<cmd>lua vim.diagnostic.open_float(0, {scope='line'})<cr>", desc = "Show Diagnostics For Line" },
     -- -- Trouble

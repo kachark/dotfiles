@@ -37,28 +37,19 @@ _G.ToggleInlayHints = toggle_inlay_hints
 _G.ToggleSigantureHelp = toggle_signature_help
 
 -- =============================================================
--- LSP Handlers & Keymaps
+-- LSP Keymaps
 -- =============================================================
-
-local function setup_handlers()
-  vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(
-    vim.lsp.handlers.hover, {
-      border = "single",
-      prompt_border = "single"
-    }
-  )
-end
 
 -- Set keymaps for all LSPs
 local function setup_global_keymaps()
   local wk = require("which-key")
   wk.add({
-    { "<leader>ih", "cmd>lua ToggleInlayHints()<cr>", desc = "Toggle LSP Inlay Hints" },
+    { "<leader>ih", "<cmd>lua ToggleInlayHints()<cr>", desc = "Toggle LSP Inlay Hints" },
   }, {
     mode = { "n" }
   })
   wk.add({
-    { "<C-s>", "cmd>lua ToggleSigantureHelp()<cr>", desc = "Toggle LSP Signature Help" },
+    { "<C-s>", "<cmd>lua ToggleSigantureHelp()<cr>", desc = "Toggle LSP Signature Help" },
   }, {
     mode = { "i" }
   })
@@ -138,7 +129,7 @@ local function configure_servers(capabilities)
   })
 
   -- Javascript/Typescript
-  vim.lsp.config('tsserver', {
+  vim.lsp.config('ts_ls', {
     on_attach = on_attach,
     capabilities = capabilities,
   })
@@ -184,8 +175,8 @@ local function enable_servers()
     'clangd',
     'protols',
     'basedpyright',
-    'tsserver',
-    'svelts',
+    'ts_ls',
+    'svelte',
     'tailwindcss',
     -- 'rust_analyzer',
   }
@@ -203,7 +194,6 @@ function M.setup()
   -- Get capabilities from blink.cmp
   local capabilities = require('blink.cmp').get_lsp_capabilities()
 
-  setup_handlers()
   setup_global_keymaps()
   setup_lsp_autocommands()
   configure_servers(capabilities)

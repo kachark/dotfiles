@@ -2,7 +2,7 @@
 vim.g.mapleader = ','
 
 -- Set LSP log level --
-vim.lsp.set_log_level(vim.lsp.log_levels.OFF)
+vim.lsp.log.set_level(vim.lsp.log_levels.OFF)
 vim.lsp.inlay_hint.enable()
 vim.diagnostic.config({
   -- Use the default configuration
@@ -43,7 +43,7 @@ require('plugins.ui.minifiles').setup()
 -- Highlight yanked text (disabled in visual mode)
 vim.api.nvim_create_autocmd("TextYankPost", {
   callback = function()
-    vim.highlight.on_yank { on_visual = false }
+    vim.hl.hl_op { on_visual = false }
   end,
 })
 

@@ -119,7 +119,7 @@ return require("lazy").setup({
   -- **************************
   {
     'neovim/nvim-lspconfig',
-    lazy = true,
+    lazy = false,
   },
 
   -- **************************
@@ -201,12 +201,6 @@ return require("lazy").setup({
       vim.g.mkdp_filetypes = { "markdown" }
     end,
     ft = { "markdown" },
-  },
-
-  {
-    "pmizio/typescript-tools.nvim",
-    dependencies = { "nvim-lua/plenary.nvim", "neovim/nvim-lspconfig" },
-    -- opts = {},
   },
 
   -- **************************

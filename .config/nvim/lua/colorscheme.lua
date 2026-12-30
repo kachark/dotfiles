@@ -118,17 +118,19 @@ local function setup_scrollbar(colors)
   end
 
   require('scrollbar').setup({
-    handle = {
-      color = colors.bg_highlight or colors.surface1 or "#3a3634",
-    },
     marks = {
-      Search = { color = colors.orange or colors.peach or "#f9905f" },
-      Error = { color = colors.error or colors.red or "#ff6960" },
-      Warn = { color = colors.warning or colors.yellow or "#f9bd69" },
-      Info = { color = colors.info or colors.blue or "#89a0e0" },
-      Hint = { color = colors.hint or colors.teal or "#a0dfa0" },
-      Misc = { color = colors.purple or colors.mauve or "#df95cf" },
-    }
+      Search = { highlight = { fg = colors.orange or colors.peach or "#f9905f" } },
+      Error = { highlight = { fg = colors.error or colors.red or "#ff6960" } },
+      Warn = { highlight = { fg = colors.warning or colors.yellow or "#f9bd69" } },
+      Info = { highlight = { fg = colors.info or colors.blue or "#89a0e0" } },
+      Hint = { highlight = { fg = colors.hint or colors.teal or "#a0dfa0" } },
+      Misc = { highlight = { fg = colors.purple or colors.mauve or "#df95cf" } },
+    },
+    scrollbar = {
+      thumb = {
+        highlight = { bg = colors.bg_highlight or colors.surface1 or "#3a3634" },
+      },
+    },
   })
 end
 
